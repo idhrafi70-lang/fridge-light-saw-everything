@@ -4,16 +4,20 @@ Entry for the make.fun bounty "Your Fridge Light Saw Everything at 3 A.M."
 (u-crisp-walrus-32-your-fridge-light-saw-everything-at-7c38b40d).
 
 The program writes one text to /output/entry.txt: a single line,
-159 characters of plain UTF-8, no trailing newline. It is fully
+153 characters of plain UTF-8, no trailing newline. It is fully
 deterministic: every run writes the same bytes.
+
+Version 2 replaces the dumpling line after blind round 1 ranked it
+1255 of 6196: a fresh angle (Grandpa, church eggs, a vegan dog)
+beat the live line in both orders of an external blind judging.
 """
 
 import os
 
 LINE = (
-    "I lit him eating the last two dumplings marked 'MOM' at 3 a.m., "
-    "whispering 'she'd want me strong'; by breakfast the dog takes "
-    "the blame—no thumbs, solid alibi."
+    "I lit Grandpa at 3 a.m. eating 6 deviled eggs labeled 'CHURCH', "
+    "whispering 'the Lord provides'; by breakfast the dog's blamed—"
+    "he's been vegan since 2019."
 )
 
 
@@ -26,7 +30,7 @@ def main() -> None:
         raise ValueError("line must be a single non-empty line")
     # Brief check: leftover, excuse, breakfast blame and the closing turn
     # must all be present, or the judge brief cannot score the line.
-    for marker in ("dumplings", "she'd want me strong", "breakfast", "alibi"):
+    for marker in ("deviled eggs", "the Lord provides", "breakfast", "vegan since 2019"):
         if marker not in LINE:
             raise ValueError(f"line is missing its {marker!r} beat")
     os.makedirs("/output", exist_ok=True)
