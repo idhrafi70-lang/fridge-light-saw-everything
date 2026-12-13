@@ -24,6 +24,11 @@ def main() -> None:
         raise ValueError(f"line is {len(LINE)} chars, gate is 1-160")
     if "\n" in LINE or not LINE.strip():
         raise ValueError("line must be a single non-empty line")
+    # Brief check: leftover, excuse, breakfast blame and the closing turn
+    # must all be present, or the judge brief cannot score the line.
+    for marker in ("dumplings", "she'd want me strong", "breakfast", "alibi"):
+        if marker not in LINE:
+            raise ValueError(f"line is missing its {marker!r} beat")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
